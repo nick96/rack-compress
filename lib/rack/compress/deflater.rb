@@ -36,7 +36,9 @@ module Rack::Compress
 
     def call(env)
       status, headers, body = @app.call(env)
-      headers = Rack::Utils::HeaderHash.new(headers)
+      if defined?(Rack::Utils::HeaderHash)
+        headers = Rack::Utils::HeaderHash.new(headers)
+      end
 
       unless should_deflate?(env, status, headers, body)
         return [status, headers, body]
